@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Pukey 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff5f8a,#ff9a9e);
+  font-family:Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.screen{
+  display:none;
+  width:92%;
+  max-width:360px;
+  background:white;
+  padding:26px;
+  border-radius:24px;
+  text-align:center;
+  box-shadow:0 25px 45px rgba(0,0,0,.35);
+  position:relative;
+}
+
+.active{display:block;}
+
+h1,h2{color:#ff3f6c;}
+
+button{
+  padding:12px 26px;
+  font-size:17px;
+  border:none;
+  border-radius:30px;
+  margin:8px;
+  cursor:pointer;
+}
+
+.yes{background:#ff3f6c;color:white;}
+.no{background:#eee;position:absolute;}
+
+.gift{
+  background:#ffe3ea;
+  border-radius:20px;
+  padding:14px;
+  margin:10px 0;
+  cursor:pointer;
+  font-size:18px;
+  transition:0.3s;
+}
+
+.gift.selected{
+  background:#ff3f6c;
+  color:white;
+  transform:scale(1.05);
+}
+
+img{
+  width:100%;
+  border-radius:18px;
+  margin-top:15px;
+}
+
+/* animations */
+#pullCard{
+  position:absolute;
+  left:-130%;
+  animation:pull 3.5s ease-out forwards;
+}
+@keyframes pull{
+  to{left:50%;transform:translateX(-50%);}
+}
+
+.heart{
+  position:fixed;
+  top:-20px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENTRANCE -->
+<div class="screen active" id="entrance">
+  <img id="pullCard" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+</div>
+
+<!-- ENVELOPE -->
+<div class="screen" id="envelope">
+  <h2>Pukey 💖</h2>
+  <p>Tap to open</p>
+  <img src="https://media.giphy.com/media/l0MYC0LajbaPoEADu/giphy.gif" onclick="openEnvelope()">
+</div>
+
+<!-- QUESTION -->
+<div class="screen" id="question">
+  <h2>Will you be my Valentine? 💘</h2>
+  <img src="https://media.giphy.com/media/26FLdmIp6wJr91JAI/giphy.gif">
+
+  <button class="yes" onclick="sayYes()">Yes 💕</button>
+  <button class="no" id="noBtn" onclick="sayNo()">No 😐</button>
+  <p id="msg"></p>
+</div>
+
+<!-- GIFTS -->
+<div class="screen" id="giftScreen">
+  <h1>Congratulations 🎉</h1>
+  <p>You have won <strong>3 gifts</strong> 💝</p>
+
+  <div class="gift" onclick="selectGift(this,'🎬 Movie Date')">🎬 Movie Date</div>
+  <div class="gift" onclick="selectGift(this,'🍔 Food Date')">🍔 Food Date</div>
+  <div class="gift" onclick="selectGift(this,'💝 Surprise Gift')">💝 Surprise Gift</div>
+
+  <p id="giftMsg"></p>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="final">
+  <h1>I knew it 😌❤️</h1>
+  <p>Best Valentine ever 💘</p>
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+</div>
+
+<script>
+let noCount=0;
+let giftsChosen=0;
+
+const noBtn=document.getElementById("noBtn");
+const msg=document.getElementById("msg");
+const giftMsg=document.getElementById("giftMsg");
+
+/* entrance → envelope */
+setTimeout(()=>{
+  entrance.classList.remove("active");
+  envelope.classList.add("active");
+},3800);
+
+function openEnvelope(){
+  envelope.classList.remove("active");
+  question.classList.add("active");
+  startHearts();
+}
+
+function startHearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText=Math.random()>0.5?"💖":"❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(16+Math.random()*18)+"px";
+    h.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },280);
+}
+
+function sayNo(){
+  noCount++;
+  if(noCount===1){
+    msg.innerText="baby kina no hora 😭😭";
+  }else if(noCount===2){
+    msg.innerText="kasto no matrei ho baby yes thicha na";
+  }else{
+    msg.innerText="jau no ko button nei thichna dinna 😤";
+    noBtn.addEventListener("mouseover",()=>{
+      noBtn.style.left=Math.random()*220+"px";
+      noBtn.style.top=Math.random()*160+"px";
+    });
+  }
+}
+
+function sayYes(){
+  question.classList.remove("active");
+  giftScreen.classList.add("active");
+}
+
+function selectGift(el,text){
+  if(el.classList.contains("selected")) return;
+
+  el.classList.add("selected");
+  giftsChosen++;
+
+  giftMsg.innerText = text + " selected 💖";
+
+  if(giftsChosen === 3){
+    setTimeout(()=>{
+      giftScreen.classList.remove("active");
+      final.classList.add("active");
+    },1200);
+  }
+}
+</script>
+
+</body>
+    </html>
